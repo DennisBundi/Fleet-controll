@@ -24,6 +24,14 @@ const TABS: [string, string, string][] = [
   ['/admin/drivers', 'Drivers', 'users'],
   ['/admin/more', 'More', 'more'],
 ];
+function Logo() {
+  return (
+    <>
+      <span style={{ color: 'var(--gold)', fontWeight: 500 }}>F</span>leet Control
+    </>
+  );
+}
+
 const isOn = (path: string, href: string) => (href === '/admin' ? path === href : path.startsWith(href));
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
@@ -72,16 +80,14 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <Icon n="menu" s={24} />
         </button>
         <div className="brand">
-          <i />
-          Fleet Control
+          <Logo />
         </div>
       </header>
       <div className={'drawer-bg' + (open ? ' on' : '')} onClick={() => setOpen(false)} />
       <aside className={'drawer' + (open ? ' on' : '')}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 18 }}>
           <div className="brand">
-            <i />
-            Fleet Control
+            <Logo />
           </div>
           <button className="iconbtn" aria-label="Close" onClick={() => setOpen(false)}>
             <Icon n="close" />
@@ -91,8 +97,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       </aside>
       <aside className="side">
         <div className="brand" style={{ marginBottom: 22 }}>
-          <i />
-          Fleet Control
+          <Logo />
         </div>
         {links}
         <div style={{ marginTop: 'auto', fontSize: 12, color: 'var(--mist)' }}>Signed in as {session.name}</div>
